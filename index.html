@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo de Fórmula General - JS</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .contenedor { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); width: 350px; text-align: center; }
+        h2 { color: #2c3e50; font-size: 1.4rem; margin-bottom: 20px; }
+        .formula-img { font-style: italic; background: #eee; padding: 10px; border-radius: 8px; margin-bottom: 15px; display: block; }
+        .campo { margin-bottom: 15px; text-align: left; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input { width: 100%; padding: 10px; border: 1.5px solid #dcdde1; border-radius: 6px; box-sizing: border-box; font-size: 1rem; }
+        button { width: 100%; padding: 12px; background-color: #e67e22; border: none; border-radius: 6px; color: white; font-weight: bold; font-size: 1rem; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        button:hover { background-color: #d35400; transform: translateY(-2px); }
+        #resultado { margin-top: 25px; padding: 15px; border-radius: 8px; background-color: #f9f9f9; border: 1px solid #ddd; min-height: 40px; line-height: 1.6; }
+        .error { color: #e74c3c; font-weight: bold; }
+        .exito { color: #27ae60; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h2>Fórmula General</h2>
+        <div class="formula-img">ax² + bx + c = 0</div>
+        
+        <div class="campo">
+            <label>Valor de a:</label>
+            <input type="number" id="valA" placeholder="Ej: 1">
+        </div>
+        <div class="campo">
+            <label>Valor de b:</label>
+            <input type="number" id="valB" placeholder="Ej: -5">
+        </div>
+        <div class="campo">
+            <label>Valor de c:</label>
+            <input type="number" id="valC" placeholder="Ej: 6">
+        </div>
+
+        <button onclick="calcularChicharronera()">Calcular x1 y x2</button>
+
+        <div id="resultado">Introduce los valores para comenzar.</div>
+    </div>
+
+    <script>
+        function calcularChicharronera() {
+            // Captura de valores desde el formulario
+            const a = parseFloat(document.getElementById('valA').value);
+            const b = parseFloat(document.getElementById('valB').value);
+            const c = parseFloat(document.getElementById('valC').value);
+            const display = document.getElementById('resultado');
+
+            // Validación de campos vacíos
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                display.innerHTML = "<span class='error'>Por favor, completa los tres campos.</span>";
+                return;
+            }
+
+            // Cálculo del discriminante (b² - 4ac)
+            const discriminante = Math.pow(b, 2) - (4 * a * c);
+
+            if (a === 0) {
+                display.innerHTML = "<span class='error'>El valor de 'a' no puede ser 0 (no sería una ecuación cuadrática).</span>";
+            } else if (discriminante < 0) {
+                display.innerHTML = "<span class='error'>El discriminante es negativo (${discriminante}). Las raíces son imaginarias.</span>";
+            } else {
+                // Aplicación de la fórmula: x = (-b ± √discriminante) / 2a
+                const x1 = (-b + Math.sqrt(discriminante)) / (2 * a);
+                const x2 = (-b - Math.sqrt(discriminante)) / (2 * a);
+
+                display.innerHTML = `
+                    <div class='exito'>¡Cálculo Exitoso!</div>
+                    <b>x1 =</b> ${x1.toFixed(2)}<br>
+                    <b>x2 =</b> ${x2.toFixed(2)}
+                `;
+                
+                // Mensaje de alerta como pide la instrucción
+                window.alert("Resultados obtenidos:\nx1 = " + x1.toFixed(2) + "\nx2 = " + x2.toFixed(2));
+            }
+        }
+    </script>
+</body>
+</html>
